@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO (Georgian default; app localizes title/description per active language via LanguageContext) -->
+    <title>AuraHome — სრულყოფილი ბალანსი ეკოლოგიურ სიმშვიდესა და ურბანულ დინამიკას შორის</title>
+    <meta
+      name="description"
+      content="AuraHome — სრულყოფილი ბალანსი ეკოლოგიურ სიმშვიდესა და ურბანულ დინამიკას შორის."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://aurahome.ge/" />
+    <meta name="theme-color" content="#B0613C" />
+
+    <!-- Icons. Stable root paths, square, never blocked in robots.txt — Google
+         reads the <link rel="icon"> here and also probes /favicon.ico directly. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AuraHome" />
+    <meta property="og:url" content="https://aurahome.ge/" />
+    <meta
+      property="og:title"
+      content="AuraHome — სრულყოფილი ბალანსი ეკოლოგიურ სიმშვიდესა და ურბანულ დინამიკას შორის"
+    />
+    <meta
+      property="og:description"
+      content="AuraHome — სრულყოფილი ბალანსი ეკოლოგიურ სიმშვიდესა და ურბანულ დინამიკას შორის."
+    />
+    <!-- Social share image: /public/OGImage.png (1200×630). -->
+    <meta property="og:image" content="https://aurahome.ge/OGImage.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ka_GE" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AuraHome — სრულყოფილი ბალანსი ეკოლოგიურ სიმშვიდესა და ურბანულ დინამიკას შორის"
+    />
+    <meta
+      name="twitter:description"
+      content="AuraHome — სრულყოფილი ბალანსი ეკოლოგიურ სიმშვიდესა და ურბანულ დინამიკას შორის."
+    />
+    <meta name="twitter:image" content="https://aurahome.ge/OGImage.png" />
+
+    <!-- LCP image for the home page — its first hero background. A static link
+         (not the route script below) so the preload scanner discovers it at the
+         earliest possible moment; phones pull the 60 KB 820w file. Home is the
+         entry point for nearly every visit, so the small waste on other routes
+         is worth the reliability here. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/hero-main.webp"
+      imagesrcset="/assets/hero-main-820.webp 820w, /assets/hero-main.webp 2048w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+    <!-- Route-aware preload for the two secondary routes' LCP images. This is a
+         client-rendered SPA, so a static <link> for these would fire on every
+         route and waste bandwidth where the image is unused. This inline script
+         runs on each full page load / deep link — exactly when the preload is
+         useful — and injects only what the landed route needs. -->
+    <script>
+      (function () {
+        var p = location.pathname;
+        var link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "image";
+        link.setAttribute("fetchpriority", "high");
+        if (p.indexOf("/apartament") === 0) {
+          link.href = "/assets/building.webp";
+          link.imageSrcset =
+            "/assets/building-820.webp 820w, /assets/building.webp 2048w";
+          link.imageSizes = "(max-width: 900px) 100vw, 55vw";
+        } else if (p.indexOf("/video_gallery") === 0) {
+          // The first film's poster is the LCP; the clips stay preload="none".
+          link.href = "/assets/video/minimalizm-poster.webp";
+        } else {
+          return;
+        }
+        document.head.appendChild(link);
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- The hero headline (the LCP element) is set in Cormorant Garamond. Preload
+         its two Latin faces (normal + italic 400) so the display font is ready
+         before the headline paints — otherwise the fallback→Cormorant swap lands
+         late, pushing LCP out and nudging CLS. These URLs come from the Google
+         stylesheet below; a future font-version bump just makes the preload a
+         harmless no-op (the stylesheet still loads the font).
+         Scoped to wide viewports: on desktop the headline is the LCP and the
+         font is its gate. On phones the LCP is the 60 KB hero image on a slow
+         link, and a high-priority font fetch there only delays it — the CLS
+         side is handled instead by the metric-matched fallback in globals.css,
+         so the headline never reflows when Cormorant swaps in. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+      media="(min-width: 800px)"
+      href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86KnTOig.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+      media="(min-width: 800px)"
+      href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2" />
+    <!-- Only the weights the stylesheet actually uses (300/400/500) are
+         requested; display=swap so text paints immediately.
+         Script coverage: Cormorant = Latin+Cyrillic display · DM Sans = Latin
+         body · Manrope = Cyrillic body (DM Sans has no Cyrillic) · Noto
+         Serif/Sans Georgian = Georgian display/body.
+         Loaded non-render-blocking: fetched as a stylesheet but applied on
+         load, so the font request never delays first paint (display=swap
+         already handles the swap-in). -->
+    <!-- Cormorant (the display/headline font) is requested with display=optional:
+         paired with the metric-matched fallback in globals.css this means the
+         headline occupies an identical box whether it renders in Cormorant or
+         the fallback, and it never repaints on a late swap — which is what was
+         throwing the headline's LCP out to 10 s+ on mobile. Cormorant is
+         preloaded on desktop and still shows on any fast/cached load. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=optional"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <!-- Body / secondary scripts: display=swap is fine — they are not the LCP. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Manrope:wght@300;400;500&family=Noto+Sans+Georgian:wght@300;400;500&family=Noto+Serif+Georgian:wght@400;500&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=optional&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Manrope:wght@300;400;500&family=Noto+Sans+Georgian:wght@300;400;500&family=Noto+Serif+Georgian:wght@400;500&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Structured data: residential complex -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ApartmentComplex",
+        "name": "AuraHome",
+        "url": "https://aurahome.ge/",
+        "description": "AuraHome — თბილისში პრემიუმ საცხოვრებელი კომპლექსი,. დაბალსართულიანი არქიტექტურა, უმანქანო ტერიტორია, საბურთალოდან რამდენიმე წუთის მანძილზე.",
+        "logo": "https://aurahome.ge/icon-512.png",
+        "image": "https://aurahome.ge/OGImage.png",
+        "telephone": "+995595569999",
+        "email": "aurahome.tbilisi@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "63 Giorgi Danelia St.",
+          "addressLocality": "Tbilisi",
+          "addressRegion": "Saburtalo",
+          "addressCountry": "GE"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=61591233464562",
+          "https://www.instagram.com/aurahome.tbilisi/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
